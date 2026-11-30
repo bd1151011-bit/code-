@@ -48,8 +48,8 @@
             background-color: #120804;
             color: #F8FAFC;
             font-family: 'Plus Jakarta Sans', 'Noto Sans TC', sans-serif;
-            /* Full-screen Concert Background */
-            background-image: linear-gradient(to bottom, rgba(18, 8, 4, 0.45), rgba(18, 8, 4, 0.78)), 
+            /* 全螢幕演唱會背景圖與漸層遮罩 */
+            background-image: linear-gradient(to bottom, rgba(18, 8, 4, 0.42), rgba(18, 8, 4, 0.78)), 
                               url('here-is-post-malones-full-setlist-for-his-the-big-ass-v0-ff7tkcxurwxe1.webp');
             background-size: cover;
             background-position: center;
@@ -57,7 +57,7 @@
             background-repeat: no-repeat;
         }
 
-        /* Dark Glassmorphism Card Style */
+        /* 深色毛玻璃主卡片樣式 */
         .glass-card {
             background: rgba(24, 16, 14, 0.68);
             backdrop-filter: blur(18px);
@@ -66,7 +66,7 @@
             box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.65), 0 0 30px rgba(255, 94, 98, 0.15);
         }
 
-        /* Inner Sub-Cards */
+        /* 內部次級毛玻璃區塊 */
         .sub-glass {
             background: rgba(255, 255, 255, 0.06);
             border: 1px solid rgba(255, 255, 255, 0.12);
@@ -77,6 +77,408 @@
             border-color: rgba(251, 146, 60, 0.45);
         }
 
-        /* Gradient Glow & Text Effects */
+        /* 漸層光暈與文字效果 */
         .vibrant-gradient {
-            background: linear-gradient(135deg, #FF5
+            background: linear-gradient(135deg, #FF5E62 0%, #FF9966 100%);
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #FF7B54 0%, #FFB26B 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .avatar-glow {
+            box-shadow: 0 0 28px rgba(255, 110, 64, 0.45);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between items-center relative overflow-x-hidden selection:bg-orange-500 selection:text-white px-4 py-8 sm:py-12">
+
+    <!-- 右上角快速更換背景按鈕 -->
+    <div class="fixed top-4 right-4 z-40">
+        <button onclick="document.getElementById('bg-input').click()" class="px-3.5 py-1.5 rounded-full bg-black/55 hover:bg-black/80 backdrop-blur-md border border-white/20 text-white/85 hover:text-white text-xs font-medium transition flex items-center space-x-1.5 shadow-lg cursor-pointer" title="上傳自訂背景圖片">
+            <i class="fa-regular fa-image text-orange-400"></i>
+            <span>更換背景</span>
+        </button>
+        <input type="file" id="bg-input" accept="image/*" class="hidden" onchange="handleBgUpload(event)">
+    </div>
+
+    <!-- 主容器 -->
+    <main class="w-full max-w-2xl mx-auto my-auto">
+        <div class="glass-card rounded-[2.5rem] p-6 sm:p-10 relative overflow-hidden transition-all duration-300">
+            
+            <!-- 頂部漸層飾條 -->
+            <div class="absolute top-0 left-0 right-0 h-2.5 vibrant-gradient"></div>
+
+            <!-- 個人頭像區塊 -->
+            <div class="flex flex-col items-center mt-2 mb-6">
+                <div class="relative group cursor-pointer" onclick="document.getElementById('photo-input').click()">
+                    <div class="w-32 h-32 sm:w-36 sm:h-36 rounded-full p-1.5 vibrant-gradient avatar-glow transition-transform duration-300 group-hover:scale-105">
+                        <div class="w-full h-full rounded-full overflow-hidden bg-slate-900 border-2 border-white/80 relative">
+                            <img id="user-photo" 
+                                 src="01.jpg" 
+                                 onerror="this.src='https://api.dicebear.com/7.x/notionists/svg?seed=Muchen&backgroundColor=ffedd5'"
+                                 alt="何沐宸的個人照片" 
+                                 class="w-full h-full object-cover">
+                            
+                            <!-- 懸停上傳提示 -->
+                            <div class="absolute inset-0 bg-black/60 backdrop-blur-xs text-white opacity-0 group-hover:opacity-100 flex flex-col items-center justify-center transition-opacity duration-200">
+                                <i class="fa-solid fa-camera text-xl mb-1"></i>
+                                <span class="text-[10px] font-bold tracking-wider uppercase">上傳照片</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <input type="file" id="photo-input" accept="image/*" class="hidden" onchange="handlePhotoUpload(event)">
+
+                    <!-- 編輯小圖示 -->
+                    <label for="photo-input" onclick="event.stopPropagation()" class="absolute -bottom-1 -right-1 bg-slate-900 text-orange-400 hover:text-white hover:bg-orange-500 p-2 rounded-full shadow-md border border-white/20 cursor-pointer transition transform hover:scale-110" title="點擊換照片">
+                        <i class="fa-solid fa-pen text-xs"></i>
+                    </label>
+                </div>
+                <span class="text-[11px] font-medium text-slate-300/80 mt-2 flex items-center space-x-1">
+                    <i class="fa-solid fa-sparkles text-amber-400"></i>
+                    <span>點擊上方圖像可替換個人照片</span>
+                </span>
+            </div>
+
+            <!-- 身分標題區 -->
+            <div class="text-center space-y-3 mb-8">
+                <div class="flex flex-wrap justify-center gap-2">
+                    <div class="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full bg-orange-500/20 border border-orange-400/30 text-orange-200 font-bold text-xs">
+                        <i class="fa-solid fa-graduation-cap text-orange-400"></i>
+                        <span>開南大學 資訊管理學系</span>
+                    </div>
+                    <div class="inline-flex items-center space-x-1.5 px-3.5 py-1.5 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-200 font-bold text-xs">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                        <span>開放交流 / 專題合作</span>
+                    </div>
+                </div>
+
+                <div>
+                    <h1 class="text-3xl sm:text-4xl font-black tracking-tight">
+                        <span class="gradient-text">何沐宸</span>
+                    </h1>
+                    <p class="text-xs sm:text-sm font-bold tracking-widest text-slate-300/80 uppercase mt-1">
+                        He Muchen ‧ Information Management
+                    </p>
+                </div>
+
+                <!-- 個人座右銘卡片 -->
+                <div class="bg-gradient-to-r from-orange-500/15 via-rose-500/15 to-amber-500/15 border border-orange-300/25 rounded-2xl p-4">
+                    <p class="text-orange-100 text-sm sm:text-base font-semibold italic">
+                        「喜歡簡單生活，也喜歡認真對待每一件事。」
+                    </p>
+                </div>
+            </div>
+
+            <!-- 關於我 Bio 區塊 -->
+            <div class="mb-8 sub-glass rounded-2xl p-5">
+                <h2 class="text-xs font-bold uppercase tracking-wider text-orange-300/90 mb-2.5 flex items-center space-x-1.5">
+                    <i class="fa-solid fa-user-astronaut text-orange-400"></i>
+                    <span>關於我 ‧ ABOUT ME</span>
+                </h2>
+                <p class="text-slate-200 text-xs sm:text-sm leading-relaxed">
+                    嗨！我是沐宸，目前就讀於<strong class="text-white">開南大學資訊管理學系</strong>。平常熱衷於探索程式邏輯與數據背後的規律，享受從零到一寫出乾淨程式碼的成就感。課餘時間喜歡<strong class="text-white">各式各樣的運動</strong>來保持活力，也毫不掩飾自己是<strong class="text-orange-300">大屁股（Big Ass）忠實愛好者</strong>！除此之外，我也是個徹底的「高效充電主義者」——相信動靜皆宜、睡飽並坦率做自己，才能在每個挑戰中發揮最佳狀態。
+                </p>
+                
+                <!-- 快速資訊網格 -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mt-4 pt-4 border-t border-white/10 text-xs">
+                    <div class="flex items-center space-x-2 text-slate-300">
+                        <i class="fa-solid fa-location-dot text-rose-400 w-4 text-center"></i>
+                        <span>台灣 ‧ 桃園 / 新北</span>
+                    </div>
+                    <div class="flex items-center space-x-2 text-slate-300">
+                        <i class="fa-solid fa-code-branch text-amber-400 w-4 text-center"></i>
+                        <span>資管系大一 / 開發學習中</span>
+                    </div>
+                    <div class="flex items-center space-x-2 text-slate-300">
+                        <i class="fa-solid fa-person-running text-orange-400 w-4 text-center"></i>
+                        <span>熱愛各式球類與戶外運動</span>
+                    </div>
+                    <div class="flex items-center space-x-2 text-slate-300">
+                        <i class="fa-solid fa-battery-full text-emerald-400 w-4 text-center"></i>
+                        <span>睡眠重度愛好者</span>
+                    </div>
+                    <div class="flex items-center space-x-2 text-slate-300 sm:col-span-2">
+                        <i class="fa-solid fa-heart text-pink-400 w-4 text-center"></i>
+                        <span>大屁股忠實愛好者 (Big Ass Fan)</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 專長與興趣標籤 -->
+            <div class="mb-8">
+                <h2 class="text-xs font-bold uppercase tracking-wider text-orange-300/80 text-center mb-3">
+                    專長與興趣 ‧ SKILLS & INTERESTS
+                </h2>
+                <div class="flex flex-wrap justify-center gap-2.5">
+                    <div class="px-4 py-2.5 rounded-xl sub-glass flex items-center space-x-2 transition hover:-translate-y-0.5">
+                        <span class="text-base">💻</span>
+                        <span class="text-xs sm:text-sm font-bold text-white">寫代碼</span>
+                    </div>
+                    <div class="px-4 py-2.5 rounded-xl sub-glass flex items-center space-x-2 transition hover:-translate-y-0.5">
+                        <span class="text-base">📐</span>
+                        <span class="text-xs sm:text-sm font-bold text-white">微積分</span>
+                    </div>
+                    <div class="px-4 py-2.5 rounded-xl sub-glass flex items-center space-x-2 transition hover:-translate-y-0.5">
+                        <span class="text-base">🏀</span>
+                        <span class="text-xs sm:text-sm font-bold text-white">各式運動</span>
+                    </div>
+                    <div class="px-4 py-2.5 rounded-xl sub-glass flex items-center space-x-2 transition hover:-translate-y-0.5">
+                        <span class="text-base">💤</span>
+                        <span class="text-xs sm:text-sm font-bold text-white">睡覺充電</span>
+                    </div>
+                    <div class="px-4 py-2.5 rounded-xl sub-glass flex items-center space-x-2 transition hover:-translate-y-0.5">
+                        <span class="text-base">🍑</span>
+                        <span class="text-xs sm:text-sm font-bold text-white">大屁股愛好者</span>
+                    </div>
+                    <div class="px-4 py-2.5 rounded-xl sub-glass flex items-center space-x-2 transition hover:-translate-y-0.5">
+                        <span class="text-base">🌐</span>
+                        <span class="text-xs sm:text-sm font-bold text-white">網頁前端設計</span>
+                    </div>
+                    <div class="px-4 py-2.5 rounded-xl sub-glass flex items-center space-x-2 transition hover:-translate-y-0.5">
+                        <span class="text-base">🧠</span>
+                        <span class="text-xs sm:text-sm font-bold text-white">邏輯解題</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 學習領域與技能樹 -->
+            <div class="mb-8">
+                <h2 class="text-xs font-bold uppercase tracking-wider text-orange-300/80 text-center mb-3">
+                    學習領域與技能樹 ‧ LEARNING & TECH STACK
+                </h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div class="p-4 rounded-2xl sub-glass transition">
+                        <div class="flex items-center space-x-2.5 mb-2">
+                            <div class="w-8 h-8 rounded-lg bg-rose-500/20 text-rose-300 flex items-center justify-center text-sm">
+                                <i class="fa-solid fa-terminal"></i>
+                            </div>
+                            <h3 class="text-sm font-bold text-white">程式與網頁開發</h3>
+                        </div>
+                        <p class="text-xs text-slate-300 leading-relaxed mb-3">
+                            熟悉基礎演算法與響應式網頁架構，喜歡將想法轉化為視覺化的互動介面。
+                        </p>
+                        <div class="flex flex-wrap gap-1.5">
+                            <span class="px-2 py-0.5 text-[11px] font-semibold bg-white/10 text-orange-200 rounded-md">HTML5 / CSS3</span>
+                            <span class="px-2 py-0.5 text-[11px] font-semibold bg-white/10 text-orange-200 rounded-md">JavaScript</span>
+                            <span class="px-2 py-0.5 text-[11px] font-semibold bg-white/10 text-orange-200 rounded-md">Python</span>
+                            <span class="px-2 py-0.5 text-[11px] font-semibold bg-white/10 text-orange-200 rounded-md">Tailwind CSS</span>
+                        </div>
+                    </div>
+
+                    <div class="p-4 rounded-2xl sub-glass transition">
+                        <div class="flex items-center space-x-2.5 mb-2">
+                            <div class="w-8 h-8 rounded-lg bg-amber-500/20 text-amber-300 flex items-center justify-center text-sm">
+                                <i class="fa-solid fa-square-root-variable"></i>
+                            </div>
+                            <h3 class="text-sm font-bold text-white">數理邏輯與資訊管理</h3>
+                        </div>
+                        <p class="text-xs text-slate-300 leading-relaxed mb-3">
+                            結合微積分推演與系統分析思維，建立嚴謹的問題拆解與資訊整合能力。
+                        </p>
+                        <div class="flex flex-wrap gap-1.5">
+                            <span class="px-2 py-0.5 text-[11px] font-semibold bg-white/10 text-orange-200 rounded-md">微積分 Calculus</span>
+                            <span class="px-2 py-0.5 text-[11px] font-semibold bg-white/10 text-orange-200 rounded-md">計算機概論</span>
+                            <span class="px-2 py-0.5 text-[11px] font-semibold bg-white/10 text-orange-200 rounded-md">資料結構基礎</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 近期動態與作品 -->
+            <div class="mb-8">
+                <h2 class="text-xs font-bold uppercase tracking-wider text-orange-300/80 text-center mb-3">
+                    近期動態與作品 ‧ RECENT HIGHLIGHTS
+                </h2>
+                <div class="space-y-2.5">
+                    <div class="p-3.5 rounded-2xl sub-glass flex items-start space-x-3">
+                        <div class="w-8 h-8 rounded-xl bg-orange-500/25 text-orange-300 flex items-center justify-center flex-shrink-0 mt-0.5">
+                            <i class="fa-solid fa-id-card-clip text-sm"></i>
+                        </div>
+                        <div>
+                            <div class="flex items-center space-x-2">
+                                <h3 class="text-xs sm:text-sm font-bold text-white">個人互動式數位名片</h3>
+                                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-500/30 text-rose-200 border border-rose-400/30">進行中</span>
+                            </div>
+                            <p class="text-xs text-slate-300 mt-0.5">
+                                採用暗色玻璃擬態風格與演唱會主題背景打造的個人專屬網頁名片，支援即時頭像替換與一鍵複製聯絡資訊。
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="p-3.5 rounded-2xl sub-glass flex items-start space-x-3">
+                        <div class="w-8 h-8 rounded-xl bg-rose-500/25 text-rose-300 flex items-center justify-center flex-shrink-0 mt-0.5">
+                            <i class="fa-solid fa-book-open text-sm"></i>
+                        </div>
+                        <div>
+                            <div class="flex items-center space-x-2">
+                                <h3 class="text-xs sm:text-sm font-bold text-white">微積分與程式筆記整理計畫</h3>
+                                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500/30 text-amber-200 border border-amber-400/30">持續更新</span>
+                            </div>
+                            <p class="text-xs text-slate-300 mt-0.5">
+                                將課堂上的極限、導數概念與程式實作練習系統化整理，強化跨領域的邏輯運算思維。
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 快速聯繫按鈕 -->
+            <div class="space-y-3">
+                <h2 class="text-xs font-bold uppercase tracking-wider text-orange-300/80 text-center mb-3">
+                    快速聯繫 ‧ CONTACT
+                </h2>
+
+                <!-- Email 卡片 -->
+                <div onclick="copyText('bd1151011@vnus.lit.edu.tw', 'Email 信箱已複製')" 
+                     class="group p-3.5 sm:p-4 rounded-2xl sub-glass transition-all duration-200 cursor-pointer flex items-center justify-between">
+                    <div class="flex items-center space-x-3.5 overflow-hidden">
+                        <div class="w-10 h-10 rounded-xl bg-rose-500/20 text-rose-300 flex items-center justify-center text-lg flex-shrink-0 group-hover:bg-rose-500 group-hover:text-white transition duration-200">
+                            <i class="fa-regular fa-envelope"></i>
+                        </div>
+                        <div class="truncate">
+                            <span class="text-[11px] font-semibold text-slate-400 block">電子郵件 Email</span>
+                            <span class="text-xs sm:text-sm font-bold text-white truncate block group-hover:text-orange-300 transition">
+                                bd1151011@vnus.lit.edu.tw
+                            </span>
+                        </div>
+                    </div>
+                    <span class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-white/10 text-slate-200 group-hover:bg-rose-500 group-hover:text-white transition flex-shrink-0">
+                        <i class="fa-regular fa-copy mr-1"></i>複製
+                    </span>
+                </div>
+
+                <!-- Line 卡片 -->
+                <div onclick="copyText('何沐宸', 'Line 暱稱已複製')" 
+                     class="group p-3.5 sm:p-4 rounded-2xl sub-glass transition-all duration-200 cursor-pointer flex items-center justify-between">
+                    <div class="flex items-center space-x-3.5">
+                        <div class="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-300 flex items-center justify-center text-lg flex-shrink-0 group-hover:bg-emerald-500 group-hover:text-white transition duration-200">
+                            <i class="fa-brands fa-line"></i>
+                        </div>
+                        <div>
+                            <span class="text-[11px] font-semibold text-slate-400 block">Line 暱稱</span>
+                            <span class="text-xs sm:text-sm font-bold text-white group-hover:text-emerald-300 transition">
+                                何沐宸
+                            </span>
+                        </div>
+                    </div>
+                    <span class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-white/10 text-slate-200 group-hover:bg-emerald-500 group-hover:text-white transition">
+                        <i class="fa-regular fa-copy mr-1"></i>複製
+                    </span>
+                </div>
+
+                <!-- Instagram 卡片 -->
+                <div onclick="copyText('watharinsaeher', 'Instagram 帳號已複製')" 
+                     class="group p-3.5 sm:p-4 rounded-2xl sub-glass transition-all duration-200 cursor-pointer flex items-center justify-between">
+                    <div class="flex items-center space-x-3.5">
+                        <div class="w-10 h-10 rounded-xl bg-pink-500/20 text-pink-300 flex items-center justify-center text-lg flex-shrink-0 group-hover:bg-pink-500 group-hover:text-white transition duration-200">
+                            <i class="fa-brands fa-instagram"></i>
+                        </div>
+                        <div>
+                            <span class="text-[11px] font-semibold text-slate-400 block">Instagram</span>
+                            <span class="text-xs sm:text-sm font-bold text-white group-hover:text-pink-300 transition">
+                                @watharinsaeher
+                            </span>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <span class="hidden sm:inline-block text-xs font-semibold px-3 py-1.5 rounded-lg bg-white/10 text-slate-200 group-hover:bg-pink-500 group-hover:text-white transition">
+                            <i class="fa-regular fa-copy mr-1"></i>複製
+                        </span>
+                        <a href="https://instagram.com/watharinsaeher" target="_blank" onclick="event.stopPropagation();" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-pink-500/25 text-pink-200 hover:bg-pink-500 hover:text-white transition" title="開啟 IG 頁面">
+                            <i class="fa-solid fa-arrow-up-right-from-square mr-1"></i>開啟
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- 頁尾 -->
+    <footer class="mt-8 text-center text-xs font-medium text-white/75 drop-shadow">
+        © <span id="year"></span> 何沐宸 He Muchen ‧ 開南大學資訊管理學系
+    </footer>
+
+    <!-- 互動提示橫幅 Toast -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="vibrant-gradient text-white px-5 py-2.5 rounded-full shadow-lg flex items-center space-x-2.5 text-xs font-bold">
+            <i class="fa-solid fa-circle-check text-white text-sm"></i>
+            <span id="toast-text">已複製成功！</span>
+        </div>
+    </div>
+
+    <!-- 互動邏輯腳本 -->
+    <script>
+        // 設定動態年份
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // 頭像上傳替換
+        function handlePhotoUpload(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    document.getElementById('user-photo').src = e.target.result;
+                    showToast('照片更新成功！');
+                }
+                reader.readAsDataURL(file);
+            }
+        }
+
+        // 背景圖片即時更換
+        function handleBgUpload(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    document.body.style.backgroundImage = `linear-gradient(to bottom, rgba(18, 8, 4, 0.42), rgba(18, 8, 4, 0.78)), url('${e.target.result}')`;
+                    showToast('背景圖片更新成功！');
+                }
+                reader.readAsDataURL(file);
+            }
+        }
+
+        // 一鍵複製文字（含舊版瀏覽器相容備案）
+        function copyText(text, successMsg) {
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(text).then(() => {
+                    showToast(successMsg || '已複製至剪貼簿！');
+                }).catch(() => fallbackCopy(text, successMsg));
+            } else {
+                fallbackCopy(text, successMsg);
+            }
+        }
+
+        function fallbackCopy(text, successMsg) {
+            const tempTextArea = document.createElement('textarea');
+            tempTextArea.value = text;
+            document.body.appendChild(tempTextArea);
+            tempTextArea.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempTextArea);
+            showToast(successMsg || '已複製至剪貼簿！');
+        }
+
+        // 提示訊息系統
+        let toastTimer;
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            const toastText = document.getElementById('toast-text');
+
+            toastText.textContent = msg;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.remove('translate-y-0', 'opacity-100');
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 2500);
+        }
+    </script>
+</body>
+</html>
